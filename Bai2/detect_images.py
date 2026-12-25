@@ -68,6 +68,6 @@ for l in range(p.shape[0]):
                       (0, 100, 240), -1)
 # print(k,'\n')
 # print(p)
-# cv2.imshow("Image", img1)
+cv2.imshow("Image", img1)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
