@@ -6,8 +6,8 @@ from scipy.spatial.distance import cdist
 
 path = sorted(glob.glob("./data/*.png"))
 
-img1 = cv2.imread(path[0])
-img2 = cv2.imread(path[1])
+img1 = cv2.imread(path[30])
+img2 = cv2.imread(path[31])
 
 gray1 = cv2.cvtColor(img1, cv2.COLOR_BGR2GRAY)
 gray2 = cv2.cvtColor(img2, cv2.COLOR_BGR2GRAY)
@@ -37,27 +37,11 @@ def extract_features(img, keypoints, patch_size=5):
         half, half, half, half,
         cv2.BORDER_REFLECT101
     )
-    result = cv2.cvtColor(
-        img.astype(np.uint8),
-        cv2.COLOR_GRAY2BGR
-    )
     descriptors = []
     # Duyệt keypoint
     for x, y in keypoints:
         x = int(x) + 3
         y = int(y) + 3
-        x1 = x - half
-        y1 = y - half
-
-        x2 = x + half
-        y2 = y + half
-        cv2.rectangle(
-            result,
-            (x1, y1),
-            (x2, y2),
-            (0,255 ,0 ),
-            1
-        )
         # Lấy vùng ảnh xung quanh keypoint
         patch = img_pad[
             y:y + patch_size,
@@ -72,7 +56,7 @@ def extract_features(img, keypoints, patch_size=5):
         return np.empty((patch_size**2, 0))
 
     D = np.hstack(descriptors)
-    return D, result
+    return D
 def method2(img,patchsize):
     Gx = np.array([[-1, 0, 1],
                    [-2, 0, 2],
@@ -95,8 +79,8 @@ def method2(img,patchsize):
     R_Shitomasi = trace_M/2 - (trace_M**2/4 - det_M)**0.5
     kp_harris = NMS(R_Harris,patchsize,500)
     kp_shi    = NMS(R_Shitomasi,patchsize,500)
-    D_1,D_Harris = extract_features(img, kp_harris, patchsize)
-    D_2,D_Shi = extract_features(img, kp_shi, patchsize)
+    D_1 = extract_features(img, kp_harris, patchsize)
+    D_2 = extract_features(img, kp_shi, patchsize)
     return D_1,kp_harris
 
 K1,kp1 = method2(img1,7)
@@ -120,8 +104,9 @@ result = np.vstack((show1, show2))
 for i, j in matches:
     x1, y1 = kp1[i]
     x2, y2 = kp2[j]
-    x1, y1 = int(x1 + 3), int(y1 + 3)
-    x2, y2 = int(x2 + 3), int(y2 + 3)
+    offset = 1 + (7-1)/2
+    x1, y1 = int(x1 + offset), int(y1 + offset)
+    x2, y2 = int(x2 + offset), int(y2 + offset)
     y2 += h
     cv2.drawMarker(result, (x1, y1),
                    (0, 0, 255), cv2.MARKER_CROSS, 8, 2)
