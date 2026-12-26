@@ -70,8 +70,8 @@ if __name__ == '__main__':
     radius = 7
     # baseline = 0.54
 
-    img_left  = cv2.imread("data/left/000000.png", cv2.IMREAD_GRAYSCALE)
-    img_right = cv2.imread("data/right/000000.png", cv2.IMREAD_GRAYSCALE)
+    img_left  = cv2.imread("data/left/img_1.jpg", cv2.IMREAD_GRAYSCALE)
+    img_right = cv2.imread("data/right/img_2.jpg", cv2.IMREAD_GRAYSCALE)
     disp      = parallel_calculate_disparity(img_left, img_right, d_min, d_max, radius)
 
     plt.figure(figsize=(10, 5))
